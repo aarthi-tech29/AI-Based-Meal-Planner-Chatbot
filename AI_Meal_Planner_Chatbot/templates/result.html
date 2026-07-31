@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recommendations</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍽 Recommended Meals</h1>
+
+<h3>You searched:</h3>
+
+<p class="query">{{ query }}</p>
+
+<div class="cards">
+
+{% for meal in results %}
+
+<div class="card">
+
+<h2>{{ meal["Recipe Name"] }}</h2>
+
+{% if meal["Recipe Name"] == "No recipes found" %}
+
+<p style="color:red;font-weight:bold;">
+No recipes satisfy all your conditions.
+</p>
+
+<p>
+Try:
+<br>• vegetarian dinner
+<br>• breakfast under 20 minutes
+<br>• vegan high protein lunch
+</p>
+
+{% else %}
+
+<p><strong>Cuisine:</strong> {{ meal["Cuisine"] }}</p>
+
+<p><strong>Meal Type:</strong> {{ meal["Meal Type"] }}</p>
+
+<p><strong>Diet Type:</strong> {{ meal["Diet Type"] }}</p>
+
+<p><strong>Allergy Information:</strong>
+{{ meal["Allergy Information"] if meal["Allergy Information"] else "None" }}
+</p>
+
+<p><strong>Calories:</strong> {{ meal["Calories"] }}</p>
+
+<p><strong>Protein:</strong> {{ meal["Protein"] }} g</p>
+
+<p><strong>Cooking Time:</strong> {{ meal["Cooking Time"] }} mins</p>
+
+{% if meal["Similarity Score"] == 0 %}
+<p><strong>Similarity:</strong> Matched using applied filters</p>
+{% else %}
+
+
+<p><strong>Similarity:</strong> {{ meal["Similarity Score"] }}%</p>
+{% endif %}
+<hr>
+
+<h4>🥗 Nutrition Summary</h4>
+
+<p><strong>Calories:</strong> {{ meal["Nutrition"]["Calories"] }}</p>
+
+<p><strong>Protein:</strong> {{ meal["Nutrition"]["Protein"] }} g</p>
+
+<p><strong>Carbohydrates:</strong> {{ meal["Nutrition"]["Carbohydrates"] }} g</p>
+
+<p><strong>Fat:</strong> {{ meal["Nutrition"]["Fat"] }} g</p>
+
+<p><strong>Fibre:</strong> {{ meal["Nutrition"]["Fibre"] }} g</p>
+
+<hr>
+
+<h4>✅ Matched Ingredients</h4>
+
+{% if meal["Matched Ingredients"] %}
+<ul>
+    {% for item in meal["Matched Ingredients"] %}
+    <li>✔ {{ item }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>None</p>
+{% endif %}
+
+<h4>❌ Missing Ingredients</h4>
+
+{% if meal["Missing Ingredients"] %}
+<ul>
+    {% for item in meal["Missing Ingredients"] %}
+    <li>✘ {{ item }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>None</p>
+{% endif %}
+
+{% if meal.Reason %}
+<hr>
+
+<h4>Recommendation Reason</h4>
+
+<p>{{ meal.Reason | safe }}</p>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="/" class="back-btn">⬅ Search Again</a>
+
+</div>
+
+</body>
+</html>

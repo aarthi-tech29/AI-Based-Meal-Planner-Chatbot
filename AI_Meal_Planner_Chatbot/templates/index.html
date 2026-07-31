@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meal Planner Chatbot</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="glass">
+
+        <h1>🍽 AI Meal Planner Chatbot</h1>
+
+        <p>
+            Personalized Meal Recommendations using
+            <strong>NLP, TF-IDF, Machine Learning & Recommendation System</strong>
+        </p>
+
+        <form action="/recommend" method="POST">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Example: Vegetarian Breakfast"
+                required
+            >
+
+            <button type="submit">
+                🔍 Recommend Meals
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

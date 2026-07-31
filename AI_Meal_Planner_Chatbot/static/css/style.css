@@ -1,0 +1,216 @@
+/* ==============================
+   Google Font
+============================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ==============================
+   Body
+============================== */
+body{
+    background:linear-gradient(135deg,#1f4037,#99f2c8);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* ==============================
+   Main Container
+============================== */
+.container{
+    width:100%;
+    max-width:1300px;
+    margin:auto;
+}
+
+/* ==============================
+   Glass Card
+============================== */
+.glass{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    padding:45px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.25);
+}
+
+/* ==============================
+   Headings
+============================== */
+h1{
+    color:#ffffff;
+    text-align:center;
+    font-size:48px;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+h3{
+    color:#ffffff;
+    margin-top:20px;
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+/* ==============================
+   Paragraph
+============================== */
+p{
+    color:#f5f5f5;
+    font-size:18px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+/* ==============================
+   Search Query
+============================== */
+.query{
+    color:#FFD54F;
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:35px;
+}
+
+/* ==============================
+   Input Box
+============================== */
+input{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    margin-top:20px;
+    margin-bottom:25px;
+    outline:none;
+}
+
+/* ==============================
+   Button
+============================== */
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    background:#0b5d4b;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+button:hover{
+    background:#0e7d63;
+    transform:translateY(-3px);
+}
+
+/* ==============================
+   Cards
+============================== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    margin-top:35px;
+}
+
+/* ==============================
+   Individual Card
+============================== */
+.card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* ==============================
+   Recipe Name
+============================== */
+.card h2{
+    color:#0b5d4b;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+/* ==============================
+   Card Text
+============================== */
+.card p{
+    color:#333;
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+.card strong{
+    color:#0b5d4b;
+}
+
+/* ==============================
+   Back Button
+============================== */
+.back-btn{
+    display:inline-block;
+    margin-top:40px;
+    padding:15px 35px;
+    background:#0b5d4b;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#13896f;
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media(max-width:768px){
+
+    body{
+        padding:20px;
+    }
+
+    .glass{
+        padding:25px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    h3{
+        font-size:22px;
+    }
+
+    .query{
+        font-size:24px;
+    }
+
+    .card h2{
+        font-size:24px;
+    }
+
+    .card p{
+        font-size:16px;
+    }
+
+    input,
+    button{
+        font-size:16px;
+    }
+}
